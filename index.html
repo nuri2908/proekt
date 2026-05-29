@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Личный кабинет — Клиника «Здоровье»</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+    <!-- ==================== SIDEBAR ==================== -->
+    <aside class="sidebar">
+        <div class="logo">Клиника «Здоровье»</div>
+        
+        <div class="user-info">
+            <div class="avatar">ФИ</div>
+            <div class="user-name">Фамилия Имя</div>
+            <div class="user-id">ID: 45678</div>
+        </div>
+
+        <ul class="nav">
+            <li class="active" data-page="dashboard">Главная</li>
+            <li data-page="appointments">Мои записи</li>
+            <li data-page="results">Анализы</li>
+            <li data-page="medcard">Мед. карта</li>
+            <li data-page="profile">Профиль</li>
+        </ul>
+    </aside>
+
+    <!-- ==================== ОСНОВНОЙ КОНТЕНТ ==================== -->
+    <main class="content">
+        
+        <!-- Страница 1: ГЛАВНАЯ -->
+        <div id="dashboard" class="page active">
+            <h1>Здравствуйте, Фамилия Имя!</h1>
+            
+            <div class="card">
+                <div>
+                    <div class="card-title">Ближайший приём</div>
+                    <div class="card-subtitle">Терапевт — Иванова М.А.</div>
+                    <div class="card-subtitle">30 февраля 2025, 12:30</div>
+                    <div class="card-subtitle">Кабинет 34</div>
+                </div>
+                <button class="btn btn-outline">Перенести</button>
+            </div>
+
+            <div class="stats-grid">
+                <div class="card card-stat">
+                    <div class="card-stat-value">4</div>
+                    <div class="card-stat-label">Визитов в этом году</div>
+                </div>
+                <div class="card card-stat">
+                    <div class="card-stat-value">2</div>
+                    <div class="card-stat-label">Готово анализов</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Страница 2: МОИ ЗАПИСИ -->
+        <div id="appointments" class="page">
+            <h1>Мои записи</h1>
+            
+            <div id="appointmentsList">
+                <div class="card" data-id="1">
+                    <div>
+                        <div class="card-title">Терапевт — Иванова М.А.</div>
+                        <div class="card-subtitle">30.02.2025, 12:30 | Кабинет 34</div>
+                    </div>
+                    <button class="btn btn-danger btn-cancel">Отменить</button>
+                </div>
+                
+                <div class="card" data-id="2">
+                    <div>
+                        <div class="card-title">Окулист — Петров С.В.</div>
+                        <div class="card-subtitle">05.03.2025, 15:00 | Кабинет 12</div>
+                    </div>
+                    <button class="btn btn-danger btn-cancel">Отменить</button>
+                </div>
+                
+                <div class="card" data-id="3">
+                    <div>
+                        <div class="card-title">Невролог — Сидорова Е.А.</div>
+                        <div class="card-subtitle">12.03.2025, 10:00 | Кабинет 8</div>
+                    </div>
+                    <button class="btn btn-danger btn-cancel">Отменить</button>
+                </div>
+            </div>
+
+            <div id="emptyAppointments" class="empty-state hidden">
+                <p class="empty-state-text">У вас нет активных записей</p>
+                <button class="btn btn-primary">Записаться на приём</button>
+            </div>
+        </div>
+
+        <!-- Страница 3: АНАЛИЗЫ -->
+        <div id="results" class="page">
+            <h1>Результаты анализов</h1>
+            
+            <div class="card">
+                <div>
+                    <div class="card-title">Общий анализ крови</div>
+                    <div class="card-subtitle">Дата сдачи: 15.02.2025</div>
+                </div>
+                <span class="badge badge-success">Готов</span>
+            </div>
+
+            <div class="card">
+                <div>
+                    <div class="card-title">Биохимия крови</div>
+                    <div class="card-subtitle">Дата сдачи: 20.02.2025</div>
+                </div>
+                <span class="badge badge-warning">В обработке</span>
+            </div>
+
+            <div class="card">
+                <div>
+                    <div class="card-title">Анализ мочи</div>
+                    <div class="card-subtitle">Дата сдачи: 25.02.2025</div>
+                </div>
+                <span class="badge badge-warning">В обработке</span>
+            </div>
+        </div>
+
+        <!-- Страница 4: МЕДИЦИНСКАЯ КАРТА -->
+        <div id="medcard" class="page">
+            <h1>Электронная мед. карта</h1>
+            
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="diagnosis">Диагнозы</button>
+                <button class="tab-btn" data-tab="allergy">Аллергии</button>
+                <button class="tab-btn" data-tab="vaccines">Прививки</button>
+            </div>
+
+            <div id="tab-diagnosis" class="tab-content active">
+                <p>Хронический гастрит (2024)</p>
+                <p>ОРВИ (январь 2025)</p>
+                <p>Остеохондроз шейного отдела</p>
+            </div>
+
+            <div id="tab-allergy" class="tab-content">
+                <p>Пенициллин</p>
+                <p>Цветение берёзы (весна)</p>
+                <p>Цитрусовые</p>
+            </div>
+
+            <div id="tab-vaccines" class="tab-content">
+                <p>Грипп — 2024</p>
+                <p>Столбняк — 2023</p>
+                <p>Гепатит B — 2022</p>
+            </div>
+        </div>
+
+        <!-- Страница 5: ПРОФИЛЬ -->
+        <div id="profile" class="page">
+            <h1>Редактирование профиля</h1>
+            
+            <form id="profileForm" class="profile-form">
+                <div class="form-group">
+                    <label for="lastName">Фамилия</label>
+                    <input type="text" id="lastName" value="Фамилия" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="firstName">Имя</label>
+                    <input type="text" id="firstName" value="Имя" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Телефон</label>
+                    <input type="tel" id="phone" placeholder="+7 (999) 123-45-67" value="+7 999 123 45 67">
+                    <div class="error-msg" id="phoneError">Введите телефон в формате +7 XXX XXX XX XX</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" value="example@mail.ru" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary form-submit-btn">
+                    Сохранить изменения
+                </button>
+            </form>
+
+            <div id="successMessage" class="success-message">
+                Данные успешно сохранены!
+            </div>
+        </div>
+
+    </main>
+</div>
+
+<!-- ==================== JAVASCRIPT (встроен в HTML) ==================== -->
+<script>
+    // --------------------------------------------------
+    // 1. НАВИГАЦИЯ МЕЖДУ СТРАНИЦАМИ
+    // --------------------------------------------------
+    const navItems = document.querySelectorAll('.nav li');
+    const pages = document.querySelectorAll('.page');
+
+    navItems.forEach(item => {
+        item.addEventListener('click', function() {
+            const targetPage = this.getAttribute('data-page');
+            
+            navItems.forEach(nav => nav.classList.remove('active'));
+            this.classList.add('active');
+            
+            pages.forEach(page => page.classList.remove('active'));
+            document.getElementById(targetPage).classList.add('active');
+        });
+    });
+
+    // --------------------------------------------------
+    // 2. ОТМЕНА ЗАПИСЕЙ (с подтверждением)
+    // --------------------------------------------------
+    const cancelButtons = document.querySelectorAll('.btn-cancel');
+
+    cancelButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            const card = this.closest('.card');
+            
+            const confirmCancel = confirm('Вы уверены, что хотите отменить эту запись?');
+            
+            if (confirmCancel) {
+                card.style.opacity = '0';
+                card.style.transform = 'translateX(30px)';
+                card.style.transition = 'all 0.4s ease';
+                
+                setTimeout(() => {
+                    card.remove();
+                    checkEmptyAppointments();
+                }, 400);
+            }
+        });
+    });
+
+    function checkEmptyAppointments() {
+        const remainingCards = document.querySelectorAll('#appointmentsList .card');
+        const emptyState = document.getElementById('emptyAppointments');
+        
+        if (remainingCards.length === 0) {
+            emptyState.classList.remove('hidden');
+        }
+    }
+
+    // --------------------------------------------------
+    // 3. ТАБЫ В МЕДИЦИНСКОЙ КАРТЕ
+    // --------------------------------------------------
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const tabContents = document.querySelectorAll('.tab-content');
+
+    tabButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            const targetTab = this.getAttribute('data-tab');
+            
+            tabButtons.forEach(btn => btn.classList.remove('active'));
+            this.classList.add('active');
+            
+            tabContents.forEach(content => content.classList.remove('active'));
+            document.getElementById('tab-' + targetTab).classList.add('active');
+        });
+    });
+
+    // --------------------------------------------------
+    // 4. ВАЛИДАЦИЯ ФОРМЫ ПРОФИЛЯ
+    // --------------------------------------------------
+    const profileForm = document.getElementById('profileForm');
+    const phoneInput = document.getElementById('phone');
+    const phoneError = document.getElementById('phoneError');
+    const successMessage = document.getElementById('successMessage');
+
+    profileForm.addEventListener('submit', function(event) {
+        event.preventDefault();
+        
+        let isValid = true;
+        
+        const phoneValue = phoneInput.value.trim();
+        const phoneRegex = /^\+7[\s-]?\(?\d{3}\)?[\s-]?\d{3}[\s-]?\d{2}[\s-]?\d{2}$/;
+        
+        if (!phoneRegex.test(phoneValue)) {
+            phoneInput.classList.add('error');
+            phoneError.classList.add('show');
+            isValid = false;
+        } else {
+            phoneInput.classList.remove('error');
+            phoneError.classList.remove('show');
+        }
+        
+        if (isValid) {
+            successMessage.classList.add('show');
+            setTimeout(() => {
+                successMessage.classList.remove('show');
+            }, 3000);
+        }
+    });
+
+    phoneInput.addEventListener('input', function() {
+        if (phoneInput.classList.contains('error')) {
+            const phoneValue = phoneInput.value.trim();
+            const phoneRegex = /^\+7[\s-]?\(?\d{3}\)?[\s-]?\d{3}[\s-]?\d{2}[\s-]?\d{2}$/;
+            
+            if (phoneRegex.test(phoneValue)) {
+                phoneInput.classList.remove('error');
+                phoneError.classList.remove('show');
+            }
+        }
+    });
+</script>
+
+</body>
+</html>
